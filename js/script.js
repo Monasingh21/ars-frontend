@@ -1,25 +1,57 @@
 function signUp() {
-    let fullName = document.getElementById("fname").value;
-    let email = document.getElementById("email").value;
-    let password = document.getElementById("password").value;  
-    let role = document.getElementById("role").value; 
-    
-    let requestBody = "fname=" + fullName + "&email=" + email + "&password=" + password + "&role=" + role;
+  let fullName = document.getElementById("fname").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+  let role = document.getElementById("role").value;
 
-    const xmlhttp = new XMLHttpRequest();
-    xmlhttp.onload = function() {
-      let responseText = this.responseText;
+  let responseSpan = document.getElementById("responseSpan");
 
-      let responseSpan = document.getElementById("responseSpan");
+  if (fullName == "" || email == "" || password == "" || role == "") {
 
-      if(responseText == "success") {
-        responseSpan.innerHTML = "<font color='green'>Sign Up Successful</font>";
-      } else {
-        responseSpan.innerHTML = "<font color='red'>Sign Up Unsuccessful</font>";
-      }
+    if (fullName == "") {
+      document.getElementById("fname").style.border = "2px solid red";
     }
 
-    xmlhttp.open("POST", "http://localhost:8080/user", true);
-    xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xmlhttp.send(requestBody);
+    if (email == "") {
+      document.getElementById("email").style.border = "2px solid red";
+    }
+
+    if (password == "") {
+      document.getElementById("password").style.border = "2px solid red";
+    }
+
+    if (role == "") {
+      document.getElementById("role").style.border = "2px solid red";
+    }
+
+    responseSpan.innerHTML = "<font color='red'>Please fill all the fields.</font>";
+
+    return;
+  }
+
+  let requestBody = "fname=" + fullName +
+    "&email=" + email +
+    "&password=" + password +
+    "&role=" + role;
+
+  const xmlhttp = new XMLHttpRequest();
+
+  xmlhttp.onload = function () {
+    let responseText = this.responseText;
+
+    if (responseText == "success") {
+      responseSpan.innerHTML =
+        "<font color='green'>Sign Up Successful</font>";
+    } else {
+      responseSpan.innerHTML =
+        "<font color='red'>Sign Up Unsuccessful</font>";
+    }
+  }
+
+  xmlhttp.open("POST", "http://localhost:8080/user", true);
+  xmlhttp.setRequestHeader(
+    "Content-Type",
+    "application/x-www-form-urlencoded"
+  );
+  xmlhttp.send(requestBody);
 }
