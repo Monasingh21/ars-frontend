@@ -1,123 +1,384 @@
-body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
+/* RESET */
 
-    background: url("../images/signup.png") no-repeat center center/cover;
-    min-height: 100vh;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-.navbar {
-    height: 60px;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 15px;
-    padding: 0 20px;
-    background: white;
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:url("../images/signup.png") no-repeat center center fixed;
+
+    background-size:cover;
+
+    min-height:100vh;
+
 }
 
-.signup-btn {
-    padding: 10px 16px;
-    background: #1e3c72;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
+/*  NAVBAR*/
+
+.navbar{
+
+    width:100%;
+
+    height:70px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 40px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+
 }
 
-.signup-box {
-    width: 600px;
-    margin: 100px auto;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(8px);
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
+.logo{
+
+    font-size:26px;
+
+    font-weight:bold;
+
+    color:#1e3c72;
+
 }
 
-.signup-box:hover {
-    background: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 0 20px rgba(30, 60, 114, 0.3);
-    transform: translateY(-5px);
+.nav-menu{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+.nav-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:#1e3c72;
+
+    padding:10px 18px;
+
+    border-radius:5px;
+
+    transition:0.3s;
+
+}
+
+.nav-btn:hover{
+
+    background:#2a5298;
+
+}
+
+/* HOME PAGE*/
+
+.hero{
+
+    height:calc(100vh - 70px);
+
+    background:url("../images/main.png") no-repeat center center;
+
+    background-size:cover;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-start;
+
+    padding-left:100px;
+
+}
+
+.hero-content{
+
+    width:500px;
+
+    color:rgb(13, 13, 13);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+.hero-content h1{
+
+    font-size:50px;
+
+    margin-bottom:20px;
+
+    line-height:60px;
+
+}
+
+.hero-content h3{
+
+    font-size:26px;
+
+    margin-bottom:20px;
+
+    font-weight:normal;
+
+}
+
+.hero-content p{
+
+    font-size:18px;
+
+    line-height:30px;
+
+    margin-bottom:35px;
+
+    text-align:left;
+
+}
+
+.hero-btn{
+
+    display:inline-block;
+
+    width:170px;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:#1e3c72;
+
+    padding:14px 20px;
+
+    border-radius:6px;
+
+    font-weight:bold;
+
+}
+
+.hero-btn:hover{
+
+    background:#2a5298;
+
 }
 
 
-.signup-box input,
-.signup-box select {
-    width: 100%;
-    padding: 8px;
-    margin: 5px 0;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+/* FORM BOXES */
+
+.signup-box,
+.signin-box,
+.dashboard-box{
+
+    width:430px;
+
+    margin:60px auto;
+
+    background:rgba(255,255,255,0.92);
+
+    padding:30px;
+
+    border-radius:10px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+
 }
 
-.signup-box button {
-    width: 100%;
-    padding: 10px;
-    background: #1e3c72;
-    color: white;
-    border: none;
-    margin-top: 10px;
-    cursor: pointer;
+.signup-box h2,
+.signin-box h2,
+.dashboard-box h2{
+
+    text-align:center;
+
+    color:#1e3c72;
+
+    margin-bottom:25px;
+
 }
 
-.form {
-    height: calc(100vh - 60px);
-    background: url("../images/main.png") no-repeat center center/cover;
-    position: relative;
+.signup-box form,
+.signin-box form{
+
+    margin-top:20px;
+
 }
 
-.form::after {
-    content: "Fly Anywhere, Anytime";
-    position: absolute;
-    top: 45%;
-    left: 10%;
-    font-size: 40px;
-    color: rgb(5, 2, 2);
-    font-weight: bold;
+/* LABELS */
+
+label{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    font-weight:bold;
+
 }
 
+/*  INPUTS */
 
+input,
+select{
 
+    width:100%;
 
+    padding:10px;
 
+    margin-bottom:18px;
 
-.signin-box {
-    width: 600px;
-    margin: 100px auto;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(8px);
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
+    border:1px solid #ccc;
+
+    border-radius:5px;
+
+    font-size:15px;
+
 }
 
-.signin-box:hover {
-    background: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 0 20px rgba(30, 60, 114, 0.3);
-    transform: translateY(-5px);
+input:focus,
+select:focus{
+
+    outline:none;
+
+    border:1px solid #1e3c72;
+
 }
 
-.signin-box input {
-    width: 100%;
-    padding: 8px;
-    margin: 5px 0;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+/* BUTTONS */
+
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    background:#1e3c72;
+
+    color:white;
+
+    border:none;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:0.3s;
+
 }
 
-.signin-box button {
-    width: 100%;
-    padding: 10px;
-    background: #1e3c72;
-    color: white;
-    border: none;
-    margin-top: 10px;
-    cursor: pointer;
+button:hover{
+
+    background:#2a5298;
+
 }
 
+.dashboard-box button{
+
+    margin-top:15px;
+
+}
+
+/* LINKS */
+
+p{
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+p a{
+
+    color:#1e3c72;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+p a:hover{
+
+    text-decoration:underline;
+
+}
+
+/*  RESPONSE*/
+
+#responseSpan,
+#signinResponse,
+#updateResponse,
+#deleteResponse{
+
+    display:block;
+
+    margin-top:15px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+}
+
+/* MOBILE */
+
+@media screen and (max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        height:auto;
+
+        padding:20px;
+
+    }
+
+    .nav-menu{
+
+        margin-top:15px;
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+    }
+
+    .hero{
+
+        justify-content:center;
+
+        padding:20px;
+
+        text-align:center;
+
+    }
+
+    .hero-content{
+
+        width:100%;
+
+    }
+
+    .signup-box,
+    .signin-box,
+    .dashboard-box{
+
+        width:90%;
+
+    }
+
+}

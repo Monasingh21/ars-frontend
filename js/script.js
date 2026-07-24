@@ -1,5 +1,6 @@
 function signUp() {
-  let fullName = document.getElementById("fname").value;
+
+  let fullName = document.getElementById("fullName").value;
   let email = document.getElementById("email").value;
   let password = document.getElementById("password").value;
   let role = document.getElementById("role").value;
@@ -9,7 +10,7 @@ function signUp() {
   if (fullName == "" || email == "" || password == "" || role == "") {
 
     if (fullName == "") {
-      document.getElementById("fname").style.border = "2px solid red";
+      document.getElementById("fullName").style.border = "2px solid red";
     }
 
     if (email == "") {
@@ -25,11 +26,11 @@ function signUp() {
     }
 
     responseSpan.innerHTML = "<font color='red'>Please fill all the fields.</font>";
-
     return;
   }
 
-  let requestBody = "fname=" + fullName +
+  let requestBody =
+    "fullName=" + fullName +
     "&email=" + email +
     "&password=" + password +
     "&role=" + role;
@@ -37,31 +38,24 @@ function signUp() {
   const xmlhttp = new XMLHttpRequest();
 
   xmlhttp.onload = function () {
+
     let responseText = this.responseText;
 
     if (responseText == "success") {
-      responseSpan.innerHTML =
-        "<font color='green'>Sign Up Successful</font>";
-    } else {
-      responseSpan.innerHTML =
-        "<font color='red'>Sign Up Unsuccessful</font>";
-    }
-  }
 
-  xmlhttp.open("POST", "http://localhost:8080/user", true);
-  xmlhttp.setRequestHeader(
-    "Content-Type",
-    "application/x-www-form-urlencoded"
-  );
+      responseSpan.innerHTML = "<font color='green'>Sign Up Successful</font>";
+
+    } else {
+
+      responseSpan.innerHTML = "<font color='red'>Sign Up Unsuccessful</font>";
+
+    }
+  };
+
+  xmlhttp.open("POST", "http://localhost:8080/user/signup", true);
+  xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xmlhttp.send(requestBody);
 }
-
-
-
-
-
-
-
 
 function signIn() {
 
@@ -73,18 +67,14 @@ function signIn() {
   if (email == "" || password == "") {
 
     if (email == "") {
-      document.getElementById("signinEmail").style.border =
-        "2px solid red";
+      document.getElementById("signinEmail").style.border = "2px solid red";
     }
 
     if (password == "") {
-      document.getElementById("signinPassword").style.border =
-        "2px solid red";
+      document.getElementById("signinPassword").style.border = "2px solid red";
     }
 
-    responseSpan.innerHTML =
-      "<font color='red'>Please fill all the fields.</font>";
-
+    responseSpan.innerHTML = "<font color='red'>Please fill all the fields.</font>";
     return;
   }
 
@@ -99,20 +89,76 @@ function signIn() {
     let responseText = this.responseText;
 
     if (responseText == "success") {
+
       responseSpan.innerHTML =
         "<font color='green'>Sign In Successful</font>";
+
+      setTimeout(function () {
+
+        window.location = "dashboard.html";
+
+      }, 1000);
+
     } else {
-      responseSpan.innerHTML =
-        "<font color='red'>Invalid Email or Password</font>";
+
+      responseSpan.innerHTML = "<font color='red'>Invalid Email or Password</font>";
+
     }
   };
 
   xmlhttp.open("POST", "http://localhost:8080/user/signin", true);
-
-  xmlhttp.setRequestHeader(
-    "Content-Type",
-    "application/x-www-form-urlencoded"
-  );
-
+  xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
   xmlhttp.send(requestBody);
+}
+
+function updateUser() {
+
+  let user = {
+
+    userId: document.getElementById("updateId").value,
+    fullName: document.getElementById("updateName").value,
+    email: document.getElementById("updateEmail").value,
+    password: document.getElementById("updatePassword").value,
+    role: document.getElementById("updateRole").value
+
+  };
+
+  fetch("http://localhost:8080/user/update", {
+
+    method: "PUT",
+
+    headers: {
+      "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify(user)
+
+  })
+
+    .then(res => res.text())
+
+    .then(data => {
+
+      document.getElementById("updateResponse").innerHTML = data;
+
+    });
+}
+
+function deleteUser() {
+
+  let id = document.getElementById("deleteId").value;
+
+  fetch("http://localhost:8080/user/delete/" + id, {
+
+    method: "DELETE"
+
+  })
+
+    .then(res => res.text())
+
+    .then(data => {
+
+      document.getElementById("deleteResponse").innerHTML = data;
+
+    });
 }
